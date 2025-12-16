@@ -56,9 +56,10 @@ app.MapPost("/v1/register", async Task<Results<Ok, ValidationProblem>>
             var user = new User();
             await userStore.SetUserNameAsync(user, phoneNumber, CancellationToken.None);
             await phoneNumberStore.SetPhoneNumberAsync(user, phoneNumber, CancellationToken.None);
-            var result = await userManager.CreateAsync(user, $"{phoneNumber}");
+            user.UserName = phoneNumber;
+            user.PhoneNumber = phoneNumber;
 
-            if (!result.Succeeded)
+            if (user.UserName == "" || user.PhoneNumber == "")
             {
                 return CreateValidationProblem("ساخت حساب کاربری به مشکل خورد");
             }
